@@ -3,12 +3,12 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
+    [SerializeField] Player player;
     [SerializeField] GameObject enemyPrefab;
     [SerializeField] float spawnDelay;
     [SerializeField] float spawnRate;
     [SerializeField] TextMeshProUGUI scoreText;
     Vector2 screenPos;
-    int score = 0;
     bool gameStarted;
 
     void SpawnEnemy()
@@ -29,8 +29,8 @@ public class GameManager : MonoBehaviour
 
     void UpdateScore()
     {
-        score++;
-        scoreText.text = score.ToString();
+        player.attributes.SetCurrentScore(player.attributes.GetCurrentScore()+1);
+        scoreText.text = player.attributes.GetCurrentScore().ToString();
     }
 
     private void Update()

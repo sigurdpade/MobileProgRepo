@@ -1,4 +1,5 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -7,10 +8,12 @@ public class Player : MonoBehaviour
     [SerializeField] float moveSpeed;
     [SerializeField] Rigidbody2D rbPlayer;
     [SerializeField] InputSystem InputSystem;
+    public DodgerAttributes attributes;
 
     void Start()
     {
         rbPlayer = GetComponent<Rigidbody2D>();
+        attributes = new DodgerAttributes(curHealth: 3, maxHealth: 3, curScore: 0);
     }
 
     void Update()
@@ -23,6 +26,7 @@ public class Player : MonoBehaviour
         {
             Vector2 touchPos = Camera.main.ScreenToWorldPoint(new UnityEngine.Vector2(screenPos.x, screenPos.y));
 
+            //Moves the player based on whether the touch/cursor position is on the left or right of the player. !Needs a min-value fix to avoid jiterring while standing still!
             if (touchPos.x < rbPlayer.position.x)
             {
                 moveDir = -1;
@@ -43,11 +47,18 @@ public class Player : MonoBehaviour
         rbPlayer.linearVelocityX = moveDir * moveSpeed;
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
+    private void OnTriggerEnter2D(Collider2D collision)
     {
+        Debug.Log("Collision detected: \n name=" + collision.name + " tag=" + collision.tag);
         if (collision.gameObject.CompareTag("Enemy"))
         {
-            SceneManager.LoadScene(0);
+            attributes.SetCurrentHealth(attributes.GetCurrentHealth() - 1);
+
+            //Unloads the game if player health goes to 0.
+            if (attributes.GetCurrentHealth() <= 0)
+            {
+                SceneManager.LoadScene(0);
+            }
         }
     }
 }
