@@ -4,7 +4,7 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     [SerializeField] Player player;
-    [SerializeField] GameObject enemyPrefab;
+    [SerializeField] GameObject[] enemyPrefabs;
     [SerializeField] float spawnDelay;
     [SerializeField] float spawnRate;
     [SerializeField] TextMeshProUGUI scoreText;
@@ -16,8 +16,8 @@ public class GameManager : MonoBehaviour
         float randomX = Random.Range(0f, 1f);
         Vector2 viewPortPos = new Vector2(randomX,1f);
         Vector2 worldPos = Camera.main.ViewportToWorldPoint(viewPortPos);
-
-        Instantiate(enemyPrefab, worldPos, Quaternion.identity);
+        GameObject chosenPrefab = enemyPrefabs[Random.Range(0, enemyPrefabs.Length)];
+        Instantiate(chosenPrefab, worldPos, Quaternion.identity);
 
         UpdateScore();
     }

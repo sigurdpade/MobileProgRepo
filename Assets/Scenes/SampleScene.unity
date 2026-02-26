@@ -477,7 +477,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   player: {fileID: 907259522}
-  enemyPrefab: {fileID: 2201045301623555308, guid: 8a9a78bf6920531468df23ecb354dc99, type: 3}
+  enemyPrefabs:
+  - {fileID: 2201045301623555308, guid: cae68b79d08a94049851d87245804bc0, type: 3}
+  - {fileID: 2201045301623555308, guid: 53e85c0bca094e24380bb1104b1ee414, type: 3}
   spawnDelay: 1
   spawnRate: 0.5
   scoreText: {fileID: 1242835245}
