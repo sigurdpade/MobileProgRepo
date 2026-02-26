@@ -480,6 +480,7 @@ MonoBehaviour:
   enemyPrefabs:
   - {fileID: 2201045301623555308, guid: cae68b79d08a94049851d87245804bc0, type: 3}
   - {fileID: 2201045301623555308, guid: 53e85c0bca094e24380bb1104b1ee414, type: 3}
+  - {fileID: 2201045301623555308, guid: 9bb033fc5bf12d64199341c6341ebd7e, type: 3}
   spawnDelay: 1
   spawnRate: 0.5
   scoreText: {fileID: 1242835245}
